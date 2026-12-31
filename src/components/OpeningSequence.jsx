@@ -69,8 +69,9 @@ export function OpeningSequence({ onComplete, onFireworks }) {
       className="fixed inset-0 z-[60] grid h-[100svh] w-screen place-items-center overflow-hidden bg-[#02030a]"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(20,44,96,.22),transparent_38%),linear-gradient(rgba(77,255,150,.018)_1px,transparent_1px),linear-gradient(90deg,rgba(77,255,150,.018)_1px,transparent_1px)] [background-size:100%_100%,32px_32px,32px_32px]" />
+      <div className="scene-vignette pointer-events-none absolute inset-0 z-[55]" />
 
-      <AnimatePresence mode="sync">
+      <AnimatePresence mode="wait">
         {phase === 0 && (
           <motion.div key="terminal" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.04 }} className="relative w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-lg border border-emerald-300/20 bg-[#050806]/95 shadow-[0_24px_90px_rgba(0,0,0,.7)]">
             <div className="flex h-9 items-center gap-2 border-b border-emerald-300/10 px-4">
@@ -94,7 +95,7 @@ export function OpeningSequence({ onComplete, onFireworks }) {
             <div className="w-full max-w-lg text-center font-mono">
               <p className="mb-6 text-sm text-[#78eaa3] sm:text-base">Compiling happiness.exe...</p>
               <div className="h-2 overflow-hidden rounded-full border border-emerald-300/20 bg-emerald-950/40">
-                <motion.div className="h-full rounded-full bg-gradient-to-r from-emerald-600 via-[#78eaa3] to-white" animate={{ width: `${progress}%` }} />
+                <motion.div className="h-full rounded-full bg-gradient-to-r from-emerald-600 via-[#78eaa3] to-[#f4cf7a]" animate={{ width: `${progress}%` }} />
               </div>
               <p className="mt-3 text-right text-[10px] tracking-[0.3em] text-emerald-200/60">{progress}%</p>
             </div>

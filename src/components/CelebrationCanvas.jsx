@@ -92,10 +92,10 @@ export function CelebrationCanvas({ trigger, springX, springY, active = false, i
 
     const palettes = [
       ['#f6cf72', '#fff2b4', '#caa04e', '#ffb85c'],
-      ['#55baff', '#8de7ff', '#ffffff', '#7a86ff'],
-      ['#a75cff', '#d39cff', '#ff79bb', '#ffffff'],
-      ['#ff79b8', '#ffb4d8', '#f6cf72', '#ffffff'],
-      ['#f6cf72', '#ffffff', '#7adfff', '#b47cff'],
+      ['#55baff', '#8de7ff', '#c9efff', '#7a86ff'],
+      ['#a75cff', '#d39cff', '#ff79bb', '#f7c2dc'],
+      ['#ff79b8', '#ffb4d8', '#f6cf72', '#e8c66f'],
+      ['#f6cf72', '#fff2b4', '#7adfff', '#b47cff'],
     ]
 
     const addExplosion = (x, y, palette, amount = width < 768 ? 44 : 82, ring = false) => {
@@ -152,7 +152,7 @@ export function CelebrationCanvas({ trigger, springX, springY, active = false, i
           life: 130 + Math.random() * 70,
           maxLife: 200,
           size: 3 + Math.random() * 5,
-          color: ['#f6cf72', '#fff1aa', '#d39d3f', '#f8f5df'][i % 4],
+          color: ['#f6cf72', '#fff1aa', '#d39d3f', '#e8c66f'][i % 4],
           gravity: 0.11,
           spin: Math.random() * 0.2,
         })
@@ -210,7 +210,7 @@ export function CelebrationCanvas({ trigger, springX, springY, active = false, i
         ctx.globalAlpha = 1
         ctx.shadowBlur = 16
         ctx.shadowColor = rocket.palette[0]
-        ctx.fillStyle = '#fff'
+        ctx.fillStyle = '#fff2b4'
         ctx.beginPath()
         ctx.arc(rocket.x, rocket.y, 2, 0, Math.PI * 2)
         ctx.fill()
