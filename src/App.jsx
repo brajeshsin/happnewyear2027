@@ -13,7 +13,7 @@ function App() {
   const [showMessage, setShowMessage] = useState(false)
   const [showOpening, setShowOpening] = useState(true)
   const heroRef = useRef(null)
-  const { playCelebrationSound } = useAmbientMusic()
+  const { playCelebrationSound, startAmbient } = useAmbientMusic()
   const pointerX = useMotionValue(0)
   const pointerY = useMotionValue(0)
   const springX = useSpring(pointerX, { stiffness: 70, damping: 18 })
@@ -28,6 +28,20 @@ function App() {
     }, heroRef)
     return () => ctx.revert()
   }, [])
+
+  useEffect(() => {
+    const unlockAudio = () => {
+      startAmbient()
+      window.removeEventListener('pointerdown', unlockAudio)
+      window.removeEventListener('keydown', unlockAudio)
+    }
+    window.addEventListener('pointerdown', unlockAudio, { passive: true })
+    window.addEventListener('keydown', unlockAudio)
+    return () => {
+      window.removeEventListener('pointerdown', unlockAudio)
+      window.removeEventListener('keydown', unlockAudio)
+    }
+  }, [startAmbient])
 
   const celebrate = useCallback(() => {
     setCelebration((value) => value + 1)

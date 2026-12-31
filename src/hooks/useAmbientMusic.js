@@ -21,8 +21,16 @@ export function useAmbientMusic() {
 
     if (nodesRef.current.length) return
     const master = context.createGain()
-    master.gain.value = 0.035
-    master.connect(context.destination)
+    master.gain.setValueAtTime(0, context.currentTime)
+    master.gain.linearRampToValueAtTime(0.16, context.currentTime + 1.2)
+    const limiter = context.createDynamicsCompressor()
+    limiter.threshold.value = -18
+    limiter.knee.value = 18
+    limiter.ratio.value = 6
+    limiter.attack.value = 0.003
+    limiter.release.value = 0.25
+    master.connect(limiter)
+    limiter.connect(context.destination)
     masterRef.current = master
     const nodes = []
     ;[130.81, 196, 261.63].forEach((frequency, index) => {
@@ -30,7 +38,7 @@ export function useAmbientMusic() {
       const gain = context.createGain()
       oscillator.type = index === 0 ? 'sine' : 'triangle'
       oscillator.frequency.value = frequency
-      gain.gain.value = index === 0 ? 0.55 : 0.18
+      gain.gain.value = index === 0 ? 0.72 : 0.32
       oscillator.connect(gain)
       gain.connect(master)
       oscillator.start()
@@ -52,7 +60,7 @@ export function useAmbientMusic() {
       oscillator.type = 'triangle'
       oscillator.frequency.value = frequency
       gain.gain.setValueAtTime(0, now + index * 0.16)
-      gain.gain.linearRampToValueAtTime(0.22, now + index * 0.16 + 0.02)
+      gain.gain.linearRampToValueAtTime(0.38, now + index * 0.16 + 0.02)
       gain.gain.exponentialRampToValueAtTime(0.001, now + index * 0.16 + 0.28)
       oscillator.connect(gain)
       gain.connect(masterRef.current)
@@ -73,7 +81,7 @@ export function useAmbientMusic() {
       noise.buffer = buffer
       filter.type = 'highpass'
       filter.frequency.value = 900 + burstIndex * 260
-      gain.gain.setValueAtTime(0.32, now + delay)
+      gain.gain.setValueAtTime(0.55, now + delay)
       gain.gain.exponentialRampToValueAtTime(0.001, now + delay + duration)
       noise.connect(filter)
       filter.connect(gain)
@@ -82,5 +90,5 @@ export function useAmbientMusic() {
     })
   }, [startAmbient])
 
-  return { playCelebrationSound }
+  return { playCelebrationSound, startAmbient }
 }
